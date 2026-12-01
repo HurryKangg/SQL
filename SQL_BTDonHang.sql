@@ -232,8 +232,7 @@ where kh.MaKH= hd.MaKH and
 --5 Mã và tên những mặt hàng nào không bán ra trong ngày 12/11/2017
 select h.MaHG, h.TenHG
 from HANGHOA h
-where h.MaHG not in(
-	select ct.MaHG
+where h.MaHG not in(select ct.MaHG
 	from HOADON hd, CHITIETHD ct
 	where hd.MaHD = ct.MaHD and 
 	hd.NgayLap = '2017-11-12'
@@ -253,7 +252,7 @@ group by h.MaHG, TenHG
 order by sl DESC
 
 --8. Hoá đơn nào có trị giá cao nhất. Thông tin liệt kê gồm: mã hoá đơn, ngày lập.
-select TOP 1 d.MaHD, d.NgayLap, SUM(ct.SoLuong * ct.DonGia) hoadongiatricao 
+select  TOP 1 d.MaHD, d.NgayLap, SUM(ct.SoLuong * ct.DonGia) hoadongiatricao 
 from HOADON d, CHITIETHD ct
 where d.MaHD = ct.MaHD
 group by d.MaHD, d.NgayLap
